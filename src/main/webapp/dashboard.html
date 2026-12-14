@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Attendance | Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">AI Attendance</div>
+    <nav><a href="index.html">Mark Attendance</a><a class="active" href="dashboard.html">Dashboard</a></nav>
+</header>
+<main class="container">
+    <section class="intro">
+        <p class="eyebrow">ATTENDANCE OVERVIEW</p>
+        <h1>Attendance Dashboard</h1>
+        <p>Records saved in the CSV attendance file.</p>
+    </section>
+    <section class="stats">
+        <div class="stat-card"><span>Total records</span><strong id="totalRecords">—</strong></div>
+        <div class="stat-card"><span>Present today</span><strong id="todayRecords">—</strong></div>
+    </section>
+    <section class="panel">
+        <div class="table-heading">
+            <h2>Attendance records</h2>
+            <button id="refresh" class="button secondary">Refresh</button>
+        </div>
+        <div class="table-scroll">
+            <table>
+                <thead><tr><th>Student ID</th><th>Student name</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+                <tbody id="recordsBody"><tr><td colspan="5">Loading records...</td></tr></tbody>
+            </table>
+        </div>
+        <p id="dashboardMessage" class="message" role="status"></p>
+    </section>
+</main>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

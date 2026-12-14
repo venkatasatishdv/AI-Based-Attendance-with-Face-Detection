@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Attendance | Mark Attendance</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">AI Attendance</div>
+    <nav><a class="active" href="index.html">Mark Attendance</a><a href="dashboard.html">Dashboard</a></nav>
+</header>
+
+<main class="container">
+    <section class="intro">
+        <p class="eyebrow">SMART CAMPUS</p>
+        <h1>Face Detection Attendance</h1>
+        <p>Enter your student details, start the camera, and mark your attendance when a face is detected.</p>
+    </section>
+
+    <section class="panel attendance-layout">
+        <div class="camera-column">
+            <div class="video-wrap">
+                <video id="camera" autoplay muted playsinline></video>
+                <div id="cameraPlaceholder" class="camera-placeholder">
+                    <span class="camera-icon">◉</span>
+                    <p>Camera preview will appear here</p>
+                </div>
+                <div id="faceStatus" class="face-status">Face not detected</div>
+            </div>
+            <div class="button-row">
+                <button id="startCamera" class="button secondary">Start Camera</button>
+                <button id="stopCamera" class="button light" disabled>Stop Camera</button>
+            </div>
+            <p class="small-note">Camera access requires HTTPS or localhost and your permission.</p>
+        </div>
+
+        <div class="form-column">
+            <h2>Student details</h2>
+            <form id="attendanceForm">
+                <label for="studentId">Student ID</label>
+                <input id="studentId" name="studentId" maxlength="30" required placeholder="e.g. STU001">
+
+                <label for="studentName">Student name</label>
+                <input id="studentName" name="studentName" maxlength="80" required placeholder="Enter full name">
+
+                <div class="detection-note">
+                    <strong>Detection status</strong>
+                    <span id="detectionText">Start the camera to begin.</span>
+                </div>
+
+                <button id="markAttendance" class="button primary full" type="submit" disabled>
+                    Mark Attendance
+                </button>
+                <p id="message" class="message" role="status"></p>
+            </form>
+        </div>
+    </section>
+
+    <p class="privacy-note">Demo limitation: this application detects a face but does not verify the person's identity. Do not use it as a secure identity or attendance system without additional verification and anti-spoofing controls.</p>
+</main>
+<script type="module" src="js/face-detection.js"></script>
+</body>
+</html>
